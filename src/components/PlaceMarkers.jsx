@@ -4,6 +4,7 @@ import { CircleMarker, Marker, Popup, useMap, useMapEvents } from 'react-leaflet
 import { STATUS } from '../data/status'
 import { groupPlaces } from '../utils/groupPlaces'
 import { handled } from '../utils/handled'
+import { resolveColor } from '../utils/resolveColor'
 import PlacePopup from './PlacePopup'
 
 // 이름 목록은 이 수 이하일 때만 보여 준다. 더 많으면 확대를 권한다 (가장 크게 확대했을 땐 항상 목록).
@@ -146,9 +147,9 @@ export default function PlaceMarkers({ places, filter, focus, onRecord, onDelete
               center={[place.lat, place.lng]}
               radius={9}
               pathOptions={{
-                color: '#ffffff',
+                color: resolveColor('var(--color-paper)'),
                 weight: 2,
-                fillColor: STATUS[place.status].color,
+                fillColor: resolveColor(STATUS[place.status].color),
                 fillOpacity: 1,
               }}
               eventHandlers={{ click: () => setSelected({ type: 'place', place }) }}

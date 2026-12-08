@@ -19,8 +19,13 @@ body {
   /* 한글은 낱말 중간에서 끊지 않고 띄어쓰기에서만 줄을 바꾼다. 아주 긴 낱말만 넘치지 않게 끊는다. */
   word-break: keep-all;
   overflow-wrap: break-word;
-  color: #222;
-  background: #fff;
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+
+/* 브라우저 기본색(검정 글자, 파란 체크박스·포커스 선, 회색 안내 글자)도 토큰 색으로 바꾼다. */
+:root {
+  accent-color: var(--color-accent);
 }
 
 button,
@@ -28,6 +33,16 @@ input,
 select,
 textarea {
   font: inherit;
+  color: inherit;
+}
+
+::placeholder {
+  color: var(--color-ink-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 h1,
@@ -49,7 +64,7 @@ h3 {
   align-items: center;
   gap: 4px 16px;
   padding: 14px 20px;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .title {
@@ -59,7 +74,7 @@ h3 {
 
 .subtitle {
   margin: 0;
-  color: #555;
+  color: var(--color-ink-soft);
   flex: 1 1 auto;
   font-size: 0.875rem;
 }
@@ -83,7 +98,7 @@ h3 {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 2px solid #fff;
+  border: 2px solid var(--color-paper);
 }
 
 .map {
@@ -118,11 +133,15 @@ h3 {
 }
 
 .star-on {
-  color: #e4572e;
+  color: var(--color-accent);
+}
+
+.popup-star-on {
+  color: var(--color-ink);
 }
 
 .star-off {
-  color: #ccc;
+  color: var(--color-rule);
 }
 
 .popup-review,
@@ -137,7 +156,7 @@ h3 {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-ink) 35%, transparent);
   cursor: pointer;
 }
 
@@ -148,8 +167,8 @@ h3 {
   width: calc(100% - 10px);
   height: calc(100% - 10px);
   border-radius: 50%;
-  background: #222;
-  color: #fff;
+  background: var(--color-ink);
+  color: var(--color-paper);
   font-weight: 700;
   font-size: 0.875rem;
 }
@@ -169,7 +188,7 @@ h3 {
 
 .popup-meta {
   margin: 0 0 6px !important;
-  color: #555;
+  color: var(--color-ink-soft);
   font-size: 0.875rem;
 }
 
@@ -178,8 +197,8 @@ h3 {
   padding: 8px 14px;
   border: 0;
   border-radius: 6px;
-  background: #222;
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-paper);
   font: inherit;
   font-size: 1rem;
   cursor: pointer;
@@ -202,7 +221,7 @@ h3 {
 
 .group-list button:hover,
 .group-list button:focus-visible {
-  background: #f2f2f2;
+  background: var(--color-rule);
 }
 
 .visited-marker {
@@ -211,9 +230,9 @@ h3 {
   justify-content: center;
   width: 28px;
   height: 28px;
-  border: 3px solid #fff;
+  border: 3px solid var(--color-paper);
   border-radius: 50%;
-  color: #fff;
+  color: var(--color-paper);
   font-size: 14px;
   cursor: pointer;
 }
@@ -233,22 +252,23 @@ h3 {
 .popup-button {
   padding: 8px 14px;
   border: 0;
-  background: #e4572e;
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-paper);
   font-weight: 700;
 }
 
 .button-primary:disabled {
-  background: #ccc;
+  background: var(--color-rule);
+  color: var(--color-ink-soft);
   cursor: default;
 }
 
 .button-secondary,
 .menu-toggle {
   padding: 8px 14px;
-  border: 1px solid #ccc;
-  background: #fff;
-  color: #222;
+  border: 1px solid var(--color-accent);
+  background: var(--color-paper);
+  color: var(--color-accent);
 }
 
 .popup-button {
@@ -261,7 +281,7 @@ h3 {
   padding: 8px 6px;
   border: 0;
   background: none;
-  color: #555;
+  color: var(--color-accent);
   font-size: 1rem;
   text-decoration: underline;
 }
@@ -284,7 +304,7 @@ h3 {
   z-index: 1500;
   display: flex;
   justify-content: flex-end;
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--color-scrim);
 }
 
 .menu {
@@ -294,13 +314,50 @@ h3 {
   height: 100%;
   overflow-y: auto;
   padding: 0 18px 24px;
-  background: #fff;
-  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+  background: var(--color-paper);
+  box-shadow: -4px 0 20px color-mix(in srgb, var(--color-ink) 15%, transparent);
 }
 
 /* 지도 위 글자도 같은 글꼴과 크기 단계를 쓴다. Leaflet이 따로 정한 글꼴과 크기를 덮어쓴다. */
 .leaflet-container {
   font: inherit;
+  background: var(--color-rule);
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.leaflet-container a {
+  color: var(--color-accent);
+}
+
+.leaflet-bar {
+  box-shadow: 0 1px 5px color-mix(in srgb, var(--color-ink) 40%, transparent);
+}
+
+.leaflet-touch .leaflet-bar {
+  border: 2px solid color-mix(in srgb, var(--color-ink) 20%, transparent);
+}
+
+.leaflet-bar a {
+  background-color: var(--color-paper);
+  border-bottom: 1px solid var(--color-rule);
+  color: var(--color-ink);
+}
+
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+  background-color: var(--color-rule);
+}
+
+.leaflet-bar a.leaflet-disabled {
+  background-color: var(--color-paper);
+  color: var(--color-control);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 3px 14px color-mix(in srgb, var(--color-ink) 40%, transparent);
 }
 
 .leaflet-popup-content {
@@ -310,6 +367,8 @@ h3 {
 
 .leaflet-container .leaflet-control-attribution {
   font-size: 0.875rem;
+  background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+  color: var(--color-ink-soft);
 }
 
 .leaflet-control-zoom-in,
@@ -324,6 +383,12 @@ h3 {
 .leaflet-container a.leaflet-popup-close-button {
   font: inherit;
   line-height: 24px;
+  color: var(--color-ink-soft);
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+  color: var(--color-ink);
 }
 
 /* 지도 팝업이 서서히 나타나는 효과를 없앤다. */
@@ -338,7 +403,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   padding: 14px 0 10px;
-  background: #fff;
+  background: var(--color-paper);
 }
 
 .menu-head h2 {
@@ -351,7 +416,7 @@ h3 {
   height: 36px;
   border: 0;
   border-radius: 50%;
-  background: #f2f2f2;
+  background: var(--color-rule);
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
@@ -359,7 +424,7 @@ h3 {
 
 .menu-section {
   padding: 14px 0;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--color-rule);
 }
 
 .menu-section h3 {
@@ -369,7 +434,7 @@ h3 {
 
 .menu-note {
   margin: 0 0 10px;
-  color: #555;
+  color: var(--color-ink-soft);
   font-size: 0.875rem;
 }
 
@@ -389,13 +454,13 @@ h3 {
 
 .menu-link strong {
   display: block;
-  color: #222;
+  color: var(--color-accent);
 }
 
 .menu-link small {
   display: block;
   margin-top: 2px;
-  color: #555;
+  color: var(--color-ink-soft);
   font-size: 0.875rem;
 }
 
@@ -406,14 +471,14 @@ h3 {
   z-index: 1400;
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--color-paper);
 }
 
 .page-head {
   display: flex;
   align-items: center;
   padding: 8px 16px;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--color-rule);
 }
 
 /* 간격은 8(한 묶음 안), 16(관련 있는 묶음 사이), 32(묶음 사이)만 쓴다. 제목은 위쪽이 아래쪽보다 넓다. */
@@ -424,9 +489,10 @@ h3 {
 
 .page-back {
   padding: 8px 16px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-accent);
   border-radius: 6px;
-  background: #fff;
+  background: var(--color-paper);
+  color: var(--color-accent);
   font: inherit;
   font-size: 1rem;
   cursor: pointer;
@@ -467,9 +533,9 @@ h3 {
 .field select {
   width: 100%;
   padding: 8px 16px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-control);
   border-radius: 6px;
-  background: #fff;
+  background: var(--color-paper);
   font: inherit;
 }
 
@@ -481,19 +547,19 @@ h3 {
 
 .chip {
   padding: 8px 16px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-control);
   border-radius: 999px;
-  background: #fff;
-  color: #222;
+  background: var(--color-paper);
+  color: var(--color-ink);
   font: inherit;
   font-size: 0.875rem;
   cursor: pointer;
 }
 
 .chip.is-on {
-  border-color: #e4572e;
-  background: #e4572e;
-  color: #fff;
+  border-color: var(--color-accent);
+  background: var(--color-paper);
+  color: var(--color-accent);
   font-weight: 700;
 }
 
@@ -521,12 +587,12 @@ h3 {
 .pick-card {
   margin-top: 32px;
   padding-top: 16px;
-  border-top: 1px solid #ccc;
+  border-top: 1px solid var(--color-rule);
 }
 
 .pick-label {
   margin: 0;
-  color: #555;
+  color: var(--color-ink-soft);
   font-size: 0.875rem;
   font-weight: 700;
 }
@@ -538,7 +604,7 @@ h3 {
 
 .pick-meta {
   margin: 0 0 8px;
-  color: #555;
+  color: var(--color-ink-soft);
   font-size: 0.875rem;
 }
 
@@ -549,7 +615,7 @@ h3 {
 
 .segmented {
   display: flex;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-control);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -562,9 +628,9 @@ h3 {
   gap: 6px;
   padding: 9px 4px;
   border: 0;
-  border-left: 1px solid #ccc;
-  background: #fff;
-  color: #222;
+  border-left: 1px solid var(--color-control);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font: inherit;
   font-size: 1rem;
   cursor: pointer;
@@ -575,8 +641,10 @@ h3 {
 }
 
 .segmented button.is-on {
-  background: #222;
-  color: #fff;
+  background: var(--color-paper);
+  color: var(--color-accent);
+  outline: 1px solid var(--color-accent);
+  outline-offset: -1px;
   font-weight: 700;
 }
 
@@ -602,7 +670,7 @@ h3 {
 
 .visited-list button:hover,
 .visited-list button:focus-visible {
-  background: #f2f2f2;
+  background: var(--color-rule);
 }
 
 .visited-name {
@@ -610,7 +678,7 @@ h3 {
 }
 
 .visited-stars {
-  color: #e4572e;
+  color: var(--color-accent);
   font-size: 0.875rem;
   white-space: nowrap;
 }
@@ -618,7 +686,7 @@ h3 {
 .visited-review {
   grid-column: 1 / -1;
   overflow: hidden;
-  color: #555;
+  color: var(--color-ink-soft);
   font-size: 0.875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -646,8 +714,8 @@ h3 {
   display: flex;
   align-items: center;
   border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+  background: var(--color-paper);
+  box-shadow: 0 1px 5px color-mix(in srgb, var(--color-ink) 30%, transparent);
 }
 
 .search-field input {
@@ -671,8 +739,8 @@ h3 {
   height: 28px;
   border: 0;
   border-radius: 50%;
-  background: #e5e5e5;
-  color: #555;
+  background: var(--color-rule);
+  color: var(--color-ink-soft);
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
@@ -683,14 +751,14 @@ h3 {
   max-height: min(60vh, 420px);
   overflow-y: auto;
   border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  background: var(--color-paper);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--color-ink) 20%, transparent);
 }
 
 .search-status {
   margin: 0;
   padding: 10px 12px 6px;
-  color: #555;
+  color: var(--color-ink-soft);
   font-size: 0.875rem;
 }
 
@@ -715,7 +783,7 @@ h3 {
 }
 
 .search-results li button.is-active {
-  background: #f2f2f2;
+  background: var(--color-rule);
 }
 
 .search-results .legend-dot {
@@ -734,7 +802,7 @@ h3 {
 
 .search-meta {
   overflow: hidden;
-  color: #555;
+  color: var(--color-ink-soft);
   font-size: 0.875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -755,7 +823,7 @@ h3 {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(0, 0, 0, 0.45);
+  background: var(--color-scrim);
 }
 
 .modal {
@@ -764,7 +832,7 @@ h3 {
   overflow-y: auto;
   padding: 20px;
   border-radius: 12px;
-  background: #fff;
+  background: var(--color-paper);
 }
 
 .modal-title {
@@ -791,7 +859,8 @@ h3 {
 .field input[type='text'] {
   width: 100%;
   padding: 10px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-control);
+  background: var(--color-paper);
   border-radius: 6px;
   font: inherit;
 }
@@ -837,8 +906,8 @@ h3 {
   height: 22px;
   border: 0;
   border-radius: 50%;
-  background: #222;
-  color: #fff;
+  background: var(--color-ink);
+  color: var(--color-paper);
   line-height: 22px;
   cursor: pointer;
 }
@@ -846,10 +915,10 @@ h3 {
 .photo-add {
   width: 72px;
   height: 72px;
-  border: 1px dashed #ccc;
+  border: 1px dashed var(--color-control);
   border-radius: 6px;
-  background: #f2f2f2;
-  color: #555;
+  background: var(--color-paper);
+  color: var(--color-accent);
   font: inherit;
   font-size: 0.875rem;
   cursor: pointer;
@@ -858,12 +927,13 @@ h3 {
 .form-message {
   min-height: 1.4em;
   margin: 12px 0 0 !important;
-  color: #555;
+  color: var(--color-ink-soft);
   font-size: 0.875rem;
 }
 
 .form-message.is-error {
-  color: #e4572e;
+  color: var(--color-ink);
+  font-weight: 700;
 }
 
 .modal-actions {

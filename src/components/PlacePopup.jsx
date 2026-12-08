@@ -28,7 +28,7 @@ export default function PlacePopup({ place, onRecord, onDelete }) {
         </div>
       )}
       <p className="popup-rating" aria-label={`별점 5점 중 ${place.rating}점`}>
-        <span className="star-on">{'★'.repeat(place.rating)}</span>
+        <span className="popup-star-on">{'★'.repeat(place.rating)}</span>
         <span className="star-off">{'★'.repeat(5 - place.rating)}</span>
       </p>
       {place.review && <p className="popup-review">{place.review}</p>}
