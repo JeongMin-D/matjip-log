@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import AppMenu from './components/AppMenu'
+import HomePage from './components/HomePage'
 import PlaceMap from './components/PlaceMap'
 import RecommendPage from './components/RecommendPage'
 import RecordForm from './components/RecordForm'
@@ -13,6 +14,7 @@ export default function App() {
   const [state, setState] = useState('loading') // loading | ready | error
   const { records, save, remove, importMany } = useRecords()
   const [editing, setEditing] = useState(null) // 기록 창을 연 장소
+  const [screen, setScreen] = useState('home') // home | map
   const [menuOpen, setMenuOpen] = useState(false)
   const [recommendOpen, setRecommendOpen] = useState(false)
   const [filter, setFilter] = useState('all') // all | visited | wishlist
@@ -72,6 +74,7 @@ export default function App() {
   const showPlace = useCallback((place) => {
     setFilter((f) => (f === 'all' || f === place.status ? f : 'all'))
     setFocus({ place })
+    setScreen('map')
     setMenuOpen(false)
     setRecommendOpen(false)
   }, [])
@@ -81,12 +84,38 @@ export default function App() {
     setRecommendOpen(true)
   }, [])
   const closeRecommend = useCallback(() => setRecommendOpen(false), [])
+  const openMap = useCallback(() => setScreen('map'), [])
+  const goHome = useCallback(() => {
+    setMenuOpen(false)
+    setScreen('home')
+  }, [])
 
   const message = {
     loading: '미식가님, 서울 맛집 정보를 불러오고 있어요.',
     ready: `미식가님이 가본 곳 ${visitedCount.toLocaleString()}곳, 가볼 곳 ${(places.length - visitedCount).toLocaleString()}곳을 보여드려요.`,
     error: '맛집 정보를 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.',
   }[state]
+
+  if (screen === 'home') {
+    return (
+      <>
+        <HomePage
+          state={state}
+          visitedCount={visitedCount}
+          onOpenMap={openMap}
+          onOpenRecommend={openRecommend}
+        />
+        {recommendOpen && (
+          <RecommendPage
+            places={places}
+            backLabel="처음으로"
+            onClose={closeRecommend}
+            onShowOnMap={showPlace}
+          />
+        )}
+      </>
+    )
+  }
 
   return (
     <div className="app">
@@ -125,6 +154,7 @@ export default function App() {
         <AppMenu
           onClose={closeMenu}
           onOpenRecommend={openRecommend}
+          onGoHome={goHome}
           filter={filter}
           onFilterChange={setFilter}
           visitedPlaces={visitedPlaces}

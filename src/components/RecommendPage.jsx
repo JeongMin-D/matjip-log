@@ -3,7 +3,7 @@ import { FOOD_TYPES, districtOf, foodTypeOf } from '../data/foodTypes'
 import { STATUS } from '../data/status'
 
 // 오늘 뭐 먹을지 못 고를 때: 동네와 음식 종류를 고르면 조건에 맞는 식당 중 하나를 무작위로 골라 줘요.
-export default function RecommendPage({ places, onClose, onShowOnMap }) {
+export default function RecommendPage({ places, backLabel = '지도로', onClose, onShowOnMap }) {
   const [district, setDistrict] = useState('') // '' = 서울 전체
   const [types, setTypes] = useState(() => new Set()) // 비어 있으면 모든 음식
   const [onlyNew, setOnlyNew] = useState(true)
@@ -86,7 +86,7 @@ export default function RecommendPage({ places, onClose, onShowOnMap }) {
     <div className="page" role="dialog" aria-modal="true" aria-label="오늘 뭐 먹을까요">
       <div className="page-head">
         <button ref={closeButton} type="button" className="page-back" onClick={onClose}>
-          ← 지도로
+          ← {backLabel}
         </button>
       </div>
 

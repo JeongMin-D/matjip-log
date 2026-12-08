@@ -12,6 +12,7 @@ export const FILTERS = [
 export default function AppMenu({
   onClose,
   onOpenRecommend,
+  onGoHome,
   filter,
   onFilterChange,
   visitedPlaces,
@@ -47,6 +48,12 @@ export default function AppMenu({
         </div>
 
         <section className="menu-section">
+          <button type="button" className="menu-link" onClick={onGoHome}>
+            <span>
+              <strong>처음 화면</strong>
+              <small>메인 화면으로 돌아가요.</small>
+            </span>
+          </button>
           <button type="button" className="menu-link" onClick={onOpenRecommend}>
             <span>
               <strong>오늘 뭐 먹을까요?</strong>
