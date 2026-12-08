@@ -120,6 +120,9 @@ export default function App() {
   return (
     <div className="app">
       <header className="header">
+        <button type="button" className="menu-toggle" onClick={goHome}>
+          ← 처음으로
+        </button>
         <h1 className="title">맛집 지도</h1>
         <p className="subtitle">{message}</p>
         <ul className="legend">
