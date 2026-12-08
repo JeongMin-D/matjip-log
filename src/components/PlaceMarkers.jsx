@@ -8,6 +8,9 @@ import PlacePopup from './PlacePopup'
 // 이름 목록은 이 수 이하일 때만 보여 준다. 더 많으면 확대를 권한다 (가장 크게 확대했을 땐 항상 목록).
 const LIST_LIMIT = 30
 
+// 왼쪽 위 확대/축소 버튼(약 80px 높이)에 팝업이 가리지 않도록, 팝업이 뜰 때 그 아래로 지도를 옮긴다.
+const POPUP_PADDING_TOP_LEFT = [10, 85]
+
 function formatCount(n) {
   if (n < 1000) return String(n)
   if (n < 10000) return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}천`
@@ -139,6 +142,7 @@ export default function PlaceMarkers({ places }) {
           key={selected.type === 'place' ? `p:${selected.place.id}` : `g:${selected.group.key}`}
           maxWidth={280}
           minWidth={200}
+          autoPanPaddingTopLeft={POPUP_PADDING_TOP_LEFT}
           {...popupProps}
         >
           {selected.type === 'place' ? (
