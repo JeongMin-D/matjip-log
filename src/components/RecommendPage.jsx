@@ -88,10 +88,10 @@ export default function RecommendPage({ places, onClose, onShowOnMap }) {
         <button ref={closeButton} type="button" className="page-back" onClick={onClose}>
           ← 지도로
         </button>
-        <h2>오늘 뭐 먹을까요?</h2>
       </div>
 
       <div className="page-body">
+        <h2 className="page-title">오늘 뭐 먹을까요?</h2>
         <p className="menu-note">
           미식가님, 동네와 음식을 고르면 조건에 맞는 식당 하나를 무작위로 골라 드려요. 아무것도 고르지 않으면 서울 전체에서
           골라요.

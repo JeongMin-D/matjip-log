@@ -363,18 +363,18 @@ body {
 .page-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
+  padding: 8px 16px;
   border-bottom: 1px solid #e5e5e5;
 }
 
-.page-head h2 {
-  margin: 0;
+/* 간격은 8(한 묶음 안), 16(관련 있는 묶음 사이), 32(묶음 사이)만 쓴다. 제목은 위쪽이 아래쪽보다 넓다. */
+.page-title {
+  margin: 32px 0 8px;
   font-size: 1.15rem;
 }
 
 .page-back {
-  padding: 6px 10px;
+  padding: 8px 16px;
   border: 1px solid #ccc;
   border-radius: 6px;
   background: #fff;
@@ -386,13 +386,38 @@ body {
 .page-body {
   width: min(560px, 100%);
   margin: 0 auto;
-  padding: 16px 16px 40px;
+  padding: 0 16px 32px;
   overflow-y: auto;
+}
+
+.page .menu-note {
+  margin: 0;
+}
+
+.page .field {
+  margin: 16px 0 0;
+}
+
+.page .menu-note + .field {
+  margin-top: 32px;
+}
+
+.page .field > span,
+.page .field > legend {
+  margin-bottom: 8px;
+}
+
+.page .form-message {
+  margin: 32px 0 0 !important;
+}
+
+.page .form-message.is-error {
+  margin-top: 16px !important;
 }
 
 .field select {
   width: 100%;
-  padding: 10px;
+  padding: 8px 16px;
   border: 1px solid #ccc;
   border-radius: 6px;
   background: #fff;
@@ -406,7 +431,7 @@ body {
 }
 
 .chip {
-  padding: 8px 14px;
+  padding: 8px 16px;
   border: 1px solid #ccc;
   border-radius: 999px;
   background: #fff;
@@ -434,18 +459,19 @@ body {
 .check input {
   width: 18px;
   height: 18px;
+  margin: 0;
 }
 
 .draw-button {
   width: 100%;
   margin-top: 8px;
-  padding: 14px;
+  padding: 16px;
   font-size: 1.05rem;
 }
 
 .pick-card {
-  margin-top: 20px;
-  padding-top: 18px;
+  margin-top: 32px;
+  padding-top: 16px;
   border-top: 1px solid #ccc;
 }
 
@@ -457,18 +483,19 @@ body {
 }
 
 .pick-name {
-  margin: 4px 0 8px;
+  margin: 16px 0 8px;
   font-size: 1.4rem;
 }
 
 .pick-meta {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   color: #555;
   font-size: 0.95rem;
 }
 
 .pick-card .button-secondary {
-  margin-top: 10px;
+  margin-top: 0;
+  padding: 8px 16px;
 }
 
 .segmented {
