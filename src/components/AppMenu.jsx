@@ -9,7 +9,16 @@ export const FILTERS = [
 ]
 
 // 오른쪽에서 열리는 앱 메뉴: 지도에 보일 곳 고르기, 가본 곳 목록, 기록 백업
-export default function AppMenu({ onClose, filter, onFilterChange, visitedPlaces, onSelectPlace, records, onImport }) {
+export default function AppMenu({
+  onClose,
+  onOpenRecommend,
+  filter,
+  onFilterChange,
+  visitedPlaces,
+  onSelectPlace,
+  records,
+  onImport,
+}) {
   const closeButton = useRef(null)
 
   useEffect(() => {
@@ -36,6 +45,16 @@ export default function AppMenu({ onClose, filter, onFilterChange, visitedPlaces
             ×
           </button>
         </div>
+
+        <section className="menu-section">
+          <button type="button" className="menu-link" onClick={onOpenRecommend}>
+            <span>
+              <strong>오늘 뭐 먹을까요?</strong>
+              <small>동네와 음식을 고르면 식당을 골라 드려요.</small>
+            </span>
+            <span aria-hidden="true">›</span>
+          </button>
+        </section>
 
         <section className="menu-section">
           <h3>지도에 보일 곳</h3>

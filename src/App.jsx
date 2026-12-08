@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import AppMenu from './components/AppMenu'
 import PlaceMap from './components/PlaceMap'
+import RecommendPage from './components/RecommendPage'
 import RecordForm from './components/RecordForm'
 import SearchBox from './components/SearchBox'
 import { loadPlaces } from './data/loadPlaces'
@@ -13,6 +14,7 @@ export default function App() {
   const { records, save, remove, importMany } = useRecords()
   const [editing, setEditing] = useState(null) // 기록 창을 연 장소
   const [menuOpen, setMenuOpen] = useState(false)
+  const [recommendOpen, setRecommendOpen] = useState(false)
   const [filter, setFilter] = useState('all') // all | visited | wishlist
   const [focus, setFocus] = useState(null) // 지도에서 찾아가 팝업을 열 장소: { place }
 
@@ -71,7 +73,14 @@ export default function App() {
     setFilter((f) => (f === 'all' || f === place.status ? f : 'all'))
     setFocus({ place })
     setMenuOpen(false)
+    setRecommendOpen(false)
   }, [])
+
+  const openRecommend = useCallback(() => {
+    setMenuOpen(false)
+    setRecommendOpen(true)
+  }, [])
+  const closeRecommend = useCallback(() => setRecommendOpen(false), [])
 
   const message = {
     loading: '미식가님, 서울 맛집 정보를 불러오고 있어요.',
@@ -115,6 +124,7 @@ export default function App() {
       {menuOpen && (
         <AppMenu
           onClose={closeMenu}
+          onOpenRecommend={openRecommend}
           filter={filter}
           onFilterChange={setFilter}
           visitedPlaces={visitedPlaces}
@@ -123,6 +133,7 @@ export default function App() {
           onImport={importMany}
         />
       )}
+      {recommendOpen && <RecommendPage places={places} onClose={closeRecommend} onShowOnMap={showPlace} />}
       {editing && (
         <RecordForm
           key={editing.id}
