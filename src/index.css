@@ -62,7 +62,6 @@ body {
   height: 14px;
   border-radius: 50%;
   border: 2px solid #fff;
-  box-shadow: 0 0 0 1px #bbb;
 }
 
 .map {
@@ -97,11 +96,11 @@ body {
 }
 
 .star-on {
-  color: #f5a623;
+  color: #e4572e;
 }
 
 .star-off {
-  color: #ddd;
+  color: #ccc;
 }
 
 .popup-review,
@@ -127,7 +126,7 @@ body {
   width: calc(100% - 10px);
   height: calc(100% - 10px);
   border-radius: 50%;
-  background: #333;
+  background: #222;
   color: #fff;
   font-weight: 700;
   font-size: 0.8rem;
@@ -148,7 +147,7 @@ body {
 
 .popup-meta {
   margin: 0 0 6px !important;
-  color: #666;
+  color: #555;
   font-size: 0.85rem;
 }
 
@@ -157,7 +156,7 @@ body {
   padding: 8px 14px;
   border: 0;
   border-radius: 6px;
-  background: #333;
+  background: #222;
   color: #fff;
   font: inherit;
   font-size: 0.9rem;
@@ -192,7 +191,6 @@ body {
   height: 28px;
   border: 3px solid #fff;
   border-radius: 50%;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
   color: #fff;
   font-size: 14px;
   cursor: pointer;
@@ -228,7 +226,7 @@ body {
   padding: 8px 14px;
   border: 1px solid #ccc;
   background: #fff;
-  color: #333;
+  color: #222;
 }
 
 .popup-button {
@@ -241,7 +239,7 @@ body {
   padding: 8px 6px;
   border: 0;
   background: none;
-  color: #888;
+  color: #555;
   font-size: 0.85rem;
   text-decoration: underline;
 }
@@ -276,14 +274,11 @@ body {
   padding: 0 18px 24px;
   background: #fff;
   box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
-  animation: menu-in 0.18s ease-out;
 }
 
-@keyframes menu-in {
-  from {
-    transform: translateX(30px);
-    opacity: 0;
-  }
+/* 지도 팝업이 서서히 나타나는 효과를 없앤다. */
+.leaflet-fade-anim .leaflet-popup {
+  transition: none;
 }
 
 .menu-head {
@@ -314,7 +309,7 @@ body {
 
 .menu-section {
   padding: 14px 0;
-  border-top: 1px solid #eee;
+  border-top: 1px solid #e5e5e5;
 }
 
 .menu-section h3 {
@@ -335,10 +330,9 @@ body {
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: 12px;
-  border: 1px solid #f0c9bd;
-  border-radius: 8px;
-  background: #fff5f1;
+  padding: 6px 0;
+  border: 0;
+  background: none;
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -346,13 +340,13 @@ body {
 
 .menu-link strong {
   display: block;
-  color: #c4411c;
+  color: #222;
 }
 
 .menu-link small {
   display: block;
   margin-top: 2px;
-  color: #666;
+  color: #555;
   font-size: 0.85rem;
 }
 
@@ -416,7 +410,7 @@ body {
   border: 1px solid #ccc;
   border-radius: 999px;
   background: #fff;
-  color: #333;
+  color: #222;
   font: inherit;
   font-size: 0.9rem;
   cursor: pointer;
@@ -451,15 +445,13 @@ body {
 
 .pick-card {
   margin-top: 20px;
-  padding: 18px;
-  border: 1px solid #f0c9bd;
-  border-radius: 12px;
-  background: #fff5f1;
+  padding-top: 18px;
+  border-top: 1px solid #ccc;
 }
 
 .pick-label {
   margin: 0;
-  color: #c4411c;
+  color: #555;
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -496,7 +488,7 @@ body {
   border: 0;
   border-left: 1px solid #ccc;
   background: #fff;
-  color: #333;
+  color: #222;
   font: inherit;
   font-size: 0.9rem;
   cursor: pointer;
@@ -507,7 +499,7 @@ body {
 }
 
 .segmented button.is-on {
-  background: #333;
+  background: #222;
   color: #fff;
   font-weight: 600;
 }
@@ -542,7 +534,7 @@ body {
 }
 
 .visited-stars {
-  color: #f5a623;
+  color: #e4572e;
   font-size: 0.85rem;
   white-space: nowrap;
 }
@@ -550,7 +542,7 @@ body {
 .visited-review {
   grid-column: 1 / -1;
   overflow: hidden;
-  color: #666;
+  color: #555;
   font-size: 0.85rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -582,17 +574,9 @@ body {
   box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
 }
 
-.search-icon {
-  position: absolute;
-  left: 12px;
-  color: #888;
-  font-size: 1.2rem;
-  pointer-events: none;
-}
-
 .search-field input {
   width: 100%;
-  padding: 11px 38px 11px 36px;
+  padding: 11px 38px 11px 14px;
   border: 0;
   border-radius: 8px;
   background: none;
@@ -611,7 +595,7 @@ body {
   height: 28px;
   border: 0;
   border-radius: 50%;
-  background: #eee;
+  background: #e5e5e5;
   color: #555;
   font-size: 1.1rem;
   line-height: 1;
@@ -630,7 +614,7 @@ body {
 .search-status {
   margin: 0;
   padding: 10px 12px 6px;
-  color: #666;
+  color: #555;
   font-size: 0.85rem;
 }
 
@@ -674,7 +658,7 @@ body {
 
 .search-meta {
   overflow: hidden;
-  color: #777;
+  color: #555;
   font-size: 0.8rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -777,7 +761,7 @@ body {
   height: 22px;
   border: 0;
   border-radius: 50%;
-  background: #333;
+  background: #222;
   color: #fff;
   line-height: 22px;
   cursor: pointer;
@@ -786,9 +770,9 @@ body {
 .photo-add {
   width: 72px;
   height: 72px;
-  border: 1px dashed #aaa;
+  border: 1px dashed #ccc;
   border-radius: 6px;
-  background: #fafafa;
+  background: #f2f2f2;
   color: #555;
   font: inherit;
   font-size: 0.85rem;
@@ -803,7 +787,7 @@ body {
 }
 
 .form-message.is-error {
-  color: #c0392b;
+  color: #e4572e;
 }
 
 .modal-actions {

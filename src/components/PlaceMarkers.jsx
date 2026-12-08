@@ -25,18 +25,13 @@ function formatCount(n) {
   return `${(n / 10000).toFixed(1).replace(/\.0$/, '')}만`
 }
 
-// 겹친 마커: 숫자를 보여 주고, 테두리는 묶인 장소의 상태 색 비율로 칠한다.
+// 겹친 마커: 숫자를 보여 주고, 테두리는 묶인 장소 중 가장 많은 상태의 색으로 칠한다.
 const iconCache = new Map()
 function groupIcon(count, statusCounts) {
-  let start = 0
-  const stops = Object.entries(statusCounts).map(([status, n]) => {
-    const end = start + (n / count) * 100
-    const stop = `${STATUS[status].color} ${start}% ${end}%`
-    start = end
-    return stop
-  })
+  const [dominant] = Object.entries(statusCounts).sort((a, b) => b[1] - a[1])[0]
+  const color = STATUS[dominant].color
   const label = formatCount(count)
-  const cacheKey = `${label}|${stops.join(',')}`
+  const cacheKey = `${label}|${color}`
   if (!iconCache.has(cacheKey)) {
     const size = label.length > 2 ? 44 : 36
     iconCache.set(
@@ -44,7 +39,7 @@ function groupIcon(count, statusCounts) {
       L.divIcon({
         className: '',
         iconSize: [size, size],
-        html: `<div class="group-marker" style="width:${size}px;height:${size}px;background:conic-gradient(${stops.join(', ')})"><span>${label}</span></div>`,
+        html: `<div class="group-marker" style="width:${size}px;height:${size}px;background:${color}"><span>${label}</span></div>`,
       }),
     )
   }

@@ -52,7 +52,6 @@ export default function AppMenu({
               <strong>오늘 뭐 먹을까요?</strong>
               <small>동네와 음식을 고르면 식당을 골라 드려요.</small>
             </span>
-            <span aria-hidden="true">›</span>
           </button>
         </section>
 

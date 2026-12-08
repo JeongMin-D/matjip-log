@@ -84,9 +84,6 @@ export default function SearchBox({ places, onSelect }) {
       }}
     >
       <div className="search-field">
-        <span className="search-icon" aria-hidden="true">
-          ⌕
-        </span>
         <input
           type="search"
           value={query}

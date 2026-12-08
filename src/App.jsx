@@ -108,7 +108,7 @@ export default function App() {
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(true)}
         >
-          <span aria-hidden="true">☰</span> 메뉴
+          메뉴
         </button>
       </header>
       <main className="map-area">
