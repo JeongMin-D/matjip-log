@@ -1,12 +1,20 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import { CircleMarker, Marker, Popup, useMap, useMapEvents } from 'react-leaflet'
 import { STATUS } from '../data/status'
 import { groupPlaces } from '../utils/groupPlaces'
+import { handled } from '../utils/handled'
 import PlacePopup from './PlacePopup'
 
 // 이름 목록은 이 수 이하일 때만 보여 준다. 더 많으면 확대를 권한다 (가장 크게 확대했을 땐 항상 목록).
 const LIST_LIMIT = 30
+
+// 가본 곳 마커: 숫자 마커보다 위에 뜨는 주황 별 마커
+const VISITED_ICON = L.divIcon({
+  className: '',
+  iconSize: [28, 28],
+  html: `<div class="visited-marker" style="background:${STATUS.visited.color}">★</div>`,
+})
 
 // 왼쪽 위 확대/축소 버튼(약 80px 높이)에 팝업이 가리지 않도록, 팝업이 뜰 때 그 아래로 지도를 옮긴다.
 const POPUP_PADDING_TOP_LEFT = [10, 85]
@@ -43,21 +51,14 @@ function groupIcon(count, statusCounts) {
   return iconCache.get(cacheKey)
 }
 
-// 팝업 안 버튼은 React가 지도보다 먼저 처리해 팝업을 바꿔 버린다.
-// 클릭이 지도까지 올라가면 Leaflet이 '지도 빈 곳 클릭'으로 보고 새 팝업을 닫으므로 여기서 멈춘다.
-const handled = (fn) => (e) => {
-  e.stopPropagation()
-  fn()
-}
-
-function GroupPopup({ group, showList, onSelect, onZoomIn }) {
+function GroupPopup({ group, placeById, showList, onSelect, onZoomIn }) {
   const count = group.places.length
   return (
     <div className="popup">
       <p className="group-title">이 자리에 맛집이 {count.toLocaleString()}곳 있어요.</p>
       {showList ? (
         <ul className="group-list">
-          {group.places.map((place) => (
+          {group.places.map(({ id }) => placeById.get(id)).filter(Boolean).map((place) => (
             <li key={place.id}>
               <button type="button" onClick={handled(() => onSelect(place))}>
                 <span className="legend-dot" style={{ background: STATUS[place.status].color }} />
@@ -78,25 +79,40 @@ function GroupPopup({ group, showList, onSelect, onZoomIn }) {
   )
 }
 
-export default function PlaceMarkers({ places }) {
+export default function PlaceMarkers({ places, onRecord, onDelete }) {
   const map = useMap()
   const [view, setView] = useState(() => ({ zoom: map.getZoom(), moved: 0 }))
   // 열린 팝업은 하나뿐: { type: 'place', place } 또는 { type: 'group', group }
   const [selected, setSelected] = useState(null)
+  const popupRef = useRef(null)
+
+  // 기록을 저장·삭제하면 places가 새로 만들어지므로, 팝업에는 id로 찾은 최신 장소를 보여 준다.
+  const placeById = useMemo(() => new Map(places.map((p) => [p.id, p])), [places])
+  const selectedPlace = selected?.type === 'place' ? (placeById.get(selected.place.id) ?? selected.place) : null
+
+  // 팝업 내용이 바뀌면(예: 가볼 곳 → 가본 곳) 크기와 위치를 다시 맞춘다.
+  useEffect(() => {
+    popupRef.current?.update()
+  }, [selectedPlace])
 
   useMapEvents({
     moveend: () => setView((v) => ({ zoom: map.getZoom(), moved: v.moved + 1 })),
   })
 
-  // view가 바뀔 때(이동·확대·축소)마다 화면 안의 장소를 다시 묶는다.
-  const groups = useMemo(() => groupPlaces(map, places, view.zoom), [map, places, view])
+  // 가본 곳은 미식가님이 직접 기록한 몇 곳뿐이라 묶지 않고 항상 따로 보여 준다.
+  // (수천 곳짜리 묶음에 섞이면 지도에서 찾을 수 없기 때문)
+  const visited = useMemo(() => places.filter((p) => p.status === 'visited'), [places])
+  const wishlist = useMemo(() => places.filter((p) => p.status !== 'visited'), [places])
+
+  // view가 바뀔 때(이동·확대·축소)마다 화면 안의 가볼 곳을 다시 묶는다.
+  const groups = useMemo(() => groupPlaces(map, wishlist, view.zoom), [map, wishlist, view])
 
   const popupProps = useMemo(() => {
     if (!selected) return null
     const target = selected.type === 'place' ? selected.place : selected.group
     return {
       position: [target.lat, target.lng],
-      offset: selected.type === 'group' ? [0, -14] : [0, -8],
+      offset: selected.type === 'group' || target.status === 'visited' ? [0, -14] : [0, -8],
       eventHandlers: { remove: () => setSelected((s) => (s === selected ? null : s)) },
     }
   }, [selected])
@@ -137,19 +153,32 @@ export default function PlaceMarkers({ places }) {
         )
       })}
 
+      {visited.map((place) => (
+        <Marker
+          key={`v:${place.id}`}
+          position={[place.lat, place.lng]}
+          icon={VISITED_ICON}
+          zIndexOffset={1000}
+          title={place.name}
+          eventHandlers={{ click: () => setSelected({ type: 'place', place }) }}
+        />
+      ))}
+
       {selected && (
         <Popup
           key={selected.type === 'place' ? `p:${selected.place.id}` : `g:${selected.group.key}`}
+          ref={popupRef}
           maxWidth={280}
           minWidth={200}
           autoPanPaddingTopLeft={POPUP_PADDING_TOP_LEFT}
           {...popupProps}
         >
           {selected.type === 'place' ? (
-            <PlacePopup place={selected.place} />
+            <PlacePopup place={selectedPlace} onRecord={onRecord} onDelete={onDelete} />
           ) : (
             <GroupPopup
               group={selected.group}
+              placeById={placeById}
               showList={
                 selected.group.places.length <= LIST_LIMIT || map.getZoom() >= map.getMaxZoom()
               }
