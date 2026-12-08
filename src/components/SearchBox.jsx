@@ -1,5 +1,5 @@
 import { useDeferredValue, useMemo, useState } from 'react'
-import { STATUS } from '../data/status'
+import { dotStyle } from '../data/status'
 
 const MAX_RESULTS = 20
 const compact = (s) => s.toLowerCase().replace(/\s+/g, '')
@@ -136,7 +136,7 @@ export default function SearchBox({ places, onSelect }) {
                     onMouseEnter={() => setActive(i)}
                     onClick={() => choose(place)}
                   >
-                    <span className="legend-dot" style={{ background: STATUS[place.status].color }} />
+                    <span className="legend-dot" style={dotStyle(place.status)} />
                     <span className="search-text">
                       <span className="search-name">{place.name}</span>
                       <span className="search-meta">

@@ -522,6 +522,70 @@ h3 {
   color: var(--color-ink-soft);
 }
 
+/* 화면 비교 (/compare) */
+.compare {
+  height: 100dvh;
+  overflow-y: auto;
+}
+
+.compare-body {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 0 16px 32px;
+}
+
+.compare .page-back {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.compare-heading {
+  margin: 32px 0 16px;
+  font-size: 1.25rem;
+}
+
+.compare-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.compare-stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compare-figure {
+  margin: 0;
+}
+
+.compare-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+}
+
+.compare-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+}
+
+.compare-pair figcaption {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.compare-stages figcaption {
+  color: var(--color-ink-soft);
+}
+
 /* 추천 페이지 */
 .page {
   position: fixed;

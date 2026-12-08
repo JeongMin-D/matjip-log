@@ -6,7 +6,7 @@ import RecommendPage from './components/RecommendPage'
 import RecordForm from './components/RecordForm'
 import SearchBox from './components/SearchBox'
 import { loadPlaces } from './data/loadPlaces'
-import { STATUS } from './data/status'
+import { STATUS, dotStyle } from './data/status'
 import { useRecords } from './hooks/useRecords'
 
 export default function App() {
@@ -126,9 +126,9 @@ export default function App() {
         <h1 className="title">맛집 지도</h1>
         <p className="subtitle">{message}</p>
         <ul className="legend">
-          {Object.entries(STATUS).map(([key, { label, color }]) => (
+          {Object.entries(STATUS).map(([key, { label }]) => (
             <li key={key}>
-              <span className="legend-dot" style={{ background: color }} />
+              <span className="legend-dot" style={dotStyle(key)} />
               {label}
             </li>
           ))}

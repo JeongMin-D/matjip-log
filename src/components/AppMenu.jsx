@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { STATUS } from '../data/status'
+import { STATUS, dotStyle } from '../data/status'
 import BackupSection from './BackupSection'
 
 export const FILTERS = [
@@ -74,7 +74,7 @@ export default function AppMenu({
                 className={filter === value ? 'is-on' : ''}
                 onClick={() => onFilterChange(value)}
               >
-                {value !== 'all' && <span className="legend-dot" style={{ background: STATUS[value].color }} />}
+                {value !== 'all' && <span className="legend-dot" style={dotStyle(value)} />}
                 {label}
               </button>
             ))}

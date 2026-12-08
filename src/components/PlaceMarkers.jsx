@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import { CircleMarker, Marker, Popup, useMap, useMapEvents } from 'react-leaflet'
-import { STATUS } from '../data/status'
+import { STATUS, dotStyle } from '../data/status'
 import { groupPlaces } from '../utils/groupPlaces'
 import { handled } from '../utils/handled'
 import { resolveColor } from '../utils/resolveColor'
@@ -16,6 +16,22 @@ const VISITED_ICON = L.divIcon({
   iconSize: [28, 28],
   html: `<div class="visited-marker" style="background:${STATUS.visited.color}">★</div>`,
 })
+
+// 한 곳짜리 점: 가본 곳은 속이 찬 점, 가볼 곳은 속이 빈 점 (색이 비슷해도 모양으로 구분된다)
+const DOT_STYLE = {
+  visited: () => ({
+    color: resolveColor('var(--color-paper)'),
+    weight: 2,
+    fillColor: resolveColor(STATUS.visited.color),
+    fillOpacity: 1,
+  }),
+  wishlist: () => ({
+    color: resolveColor(STATUS.wishlist.color),
+    weight: 3,
+    fillColor: resolveColor('var(--color-paper)'),
+    fillOpacity: 1,
+  }),
+}
 
 // 왼쪽 위 확대/축소 버튼(약 80px 높이)에 팝업이 가리지 않도록, 팝업이 뜰 때 그 아래로 지도를 옮긴다.
 const POPUP_PADDING_TOP_LEFT = [10, 85]
@@ -57,7 +73,7 @@ function GroupPopup({ group, placeById, showList, onSelect, onZoomIn }) {
           {group.places.map(({ id }) => placeById.get(id)).filter(Boolean).map((place) => (
             <li key={place.id}>
               <button type="button" onClick={handled(() => onSelect(place))}>
-                <span className="legend-dot" style={{ background: STATUS[place.status].color }} />
+                <span className="legend-dot" style={dotStyle(place.status)} />
                 {place.name}
               </button>
             </li>
@@ -146,12 +162,7 @@ export default function PlaceMarkers({ places, filter, focus, onRecord, onDelete
               key={group.key}
               center={[place.lat, place.lng]}
               radius={9}
-              pathOptions={{
-                color: resolveColor('var(--color-paper)'),
-                weight: 2,
-                fillColor: resolveColor(STATUS[place.status].color),
-                fillOpacity: 1,
-              }}
+              pathOptions={DOT_STYLE[place.status]()}
               eventHandlers={{ click: () => setSelected({ type: 'place', place }) }}
             />
           )

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { FOOD_TYPES, districtOf, foodTypeOf } from '../data/foodTypes'
-import { STATUS } from '../data/status'
+import { STATUS, dotStyle } from '../data/status'
 
 // 오늘 뭐 먹을지 못 고를 때: 동네와 음식 종류를 고르면 조건에 맞는 식당 중 하나를 무작위로 골라 줘요.
 export default function RecommendPage({ places, backLabel = '지도로', onClose, onShowOnMap }) {
@@ -160,7 +160,7 @@ export default function RecommendPage({ places, backLabel = '지도로', onClose
               {pick.category} · {pick.address}
             </p>
             <p className="pick-meta">
-              <span className="legend-dot" style={{ background: STATUS[pick.status].color }} /> {STATUS[pick.status].label}
+              <span className="legend-dot" style={dotStyle(pick.status)} /> {STATUS[pick.status].label}
               {pick.status === 'visited' && pick.rating ? ` · ${'★'.repeat(pick.rating)}` : ''}
             </p>
             <button type="button" className="button-secondary" onClick={() => onShowOnMap(pick)}>

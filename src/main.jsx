@@ -7,9 +7,11 @@ import 'pretendard/dist/web/static/Pretendard-Bold.css'
 import './globals.css'
 import './index.css'
 import App from './App'
+import ComparePage from './components/ComparePage'
+
+// 주소 경로가 /compare로 끝나면 화면 비교 페이지를, 아니면 앱을 연다. (라우터 없이 경로만 본다.)
+const isCompare = location.pathname.replace(/\/+$/, '').endsWith('/compare')
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+  <StrictMode>{isCompare ? <ComparePage homeHref={import.meta.env.BASE_URL} /> : <App />}</StrictMode>,
 )
