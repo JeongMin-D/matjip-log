@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import BackupMenu from './components/BackupMenu'
+import AppMenu from './components/AppMenu'
 import PlaceMap from './components/PlaceMap'
 import RecordForm from './components/RecordForm'
+import SearchBox from './components/SearchBox'
 import { loadPlaces } from './data/loadPlaces'
 import { STATUS } from './data/status'
 import { useRecords } from './hooks/useRecords'
@@ -11,6 +12,9 @@ export default function App() {
   const [state, setState] = useState('loading') // loading | ready | error
   const { records, save, remove, importMany } = useRecords()
   const [editing, setEditing] = useState(null) // 기록 창을 연 장소
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [filter, setFilter] = useState('all') // all | visited | wishlist
+  const [focus, setFocus] = useState(null) // 지도에서 찾아가 팝업을 열 장소: { place }
 
   useEffect(() => {
     loadPlaces()
@@ -27,15 +31,31 @@ export default function App() {
       basePlaces.map((p) => {
         const r = records.get(p.id)
         return r
-          ? { ...p, status: 'visited', rating: r.rating, review: r.review, photos: r.photoUrls }
+          ? {
+              ...p,
+              status: 'visited',
+              rating: r.rating,
+              review: r.review,
+              photos: r.photoUrls,
+              updatedAt: r.updatedAt,
+            }
           : p
       }),
     [basePlaces, records],
   )
 
-  const visitedCount = useMemo(() => places.filter((p) => p.status === 'visited').length, [places])
+  // 메뉴의 가본 곳 목록: 최근에 기록한 곳부터
+  const visitedPlaces = useMemo(
+    () =>
+      places
+        .filter((p) => p.status === 'visited')
+        .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0)),
+    [places],
+  )
+  const visitedCount = visitedPlaces.length
 
   const closeForm = useCallback(() => setEditing(null), [])
+  const closeMenu = useCallback(() => setMenuOpen(false), [])
 
   const deletePlaceRecord = useCallback(
     (place) => {
@@ -45,6 +65,13 @@ export default function App() {
     },
     [remove],
   )
+
+  // 검색 결과나 메뉴 목록에서 고른 곳으로 지도를 옮긴다. 지금 숨긴 종류라면 모두 보이게 되돌린다.
+  const showPlace = useCallback((place) => {
+    setFilter((f) => (f === 'all' || f === place.status ? f : 'all'))
+    setFocus({ place })
+    setMenuOpen(false)
+  }, [])
 
   const message = {
     loading: '미식가님, 서울 맛집 정보를 불러오고 있어요.',
@@ -65,9 +92,37 @@ export default function App() {
             </li>
           ))}
         </ul>
-        <BackupMenu records={records} onImport={importMany} />
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-haspopup="dialog"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(true)}
+        >
+          <span aria-hidden="true">☰</span> 메뉴
+        </button>
       </header>
-      <PlaceMap places={places} onRecord={setEditing} onDelete={deletePlaceRecord} />
+      <main className="map-area">
+        <PlaceMap
+          places={places}
+          filter={filter}
+          focus={focus}
+          onRecord={setEditing}
+          onDelete={deletePlaceRecord}
+        />
+        {state === 'ready' && <SearchBox places={places} onSelect={showPlace} />}
+      </main>
+      {menuOpen && (
+        <AppMenu
+          onClose={closeMenu}
+          filter={filter}
+          onFilterChange={setFilter}
+          visitedPlaces={visitedPlaces}
+          onSelectPlace={showPlace}
+          records={records}
+          onImport={importMany}
+        />
+      )}
       {editing && (
         <RecordForm
           key={editing.id}

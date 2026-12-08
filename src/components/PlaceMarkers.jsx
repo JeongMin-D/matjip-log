@@ -79,7 +79,10 @@ function GroupPopup({ group, placeById, showList, onSelect, onZoomIn }) {
   )
 }
 
-export default function PlaceMarkers({ places, onRecord, onDelete }) {
+// 검색이나 메뉴에서 고른 곳은 이 정도까지 확대해서 보여 준다.
+const FOCUS_ZOOM = 17
+
+export default function PlaceMarkers({ places, filter, focus, onRecord, onDelete }) {
   const map = useMap()
   const [view, setView] = useState(() => ({ zoom: map.getZoom(), moved: 0 }))
   // 열린 팝업은 하나뿐: { type: 'place', place } 또는 { type: 'group', group }
@@ -101,8 +104,23 @@ export default function PlaceMarkers({ places, onRecord, onDelete }) {
 
   // 가본 곳은 미식가님이 직접 기록한 몇 곳뿐이라 묶지 않고 항상 따로 보여 준다.
   // (수천 곳짜리 묶음에 섞이면 지도에서 찾을 수 없기 때문)
-  const visited = useMemo(() => places.filter((p) => p.status === 'visited'), [places])
-  const wishlist = useMemo(() => places.filter((p) => p.status !== 'visited'), [places])
+  // 메뉴에서 '가본 곳'이나 '가볼 곳'만 고르면 다른 쪽은 지도에서 숨긴다.
+  const visited = useMemo(
+    () => (filter === 'wishlist' ? [] : places.filter((p) => p.status === 'visited')),
+    [places, filter],
+  )
+  const wishlist = useMemo(
+    () => (filter === 'visited' ? [] : places.filter((p) => p.status !== 'visited')),
+    [places, filter],
+  )
+
+  // 검색·메뉴에서 장소를 고르면 그곳으로 옮겨 팝업을 연다.
+  // 애니메이션 없이 옮겨야 팝업이 뜰 때 지도가 아직 움직이는 중이 아니다.
+  useEffect(() => {
+    if (!focus) return
+    map.setView([focus.place.lat, focus.place.lng], Math.max(map.getZoom(), FOCUS_ZOOM), { animate: false })
+    setSelected({ type: 'place', place: focus.place })
+  }, [focus, map])
 
   // view가 바뀔 때(이동·확대·축소)마다 화면 안의 가볼 곳을 다시 묶는다.
   const groups = useMemo(() => groupPlaces(map, wishlist, view.zoom), [map, wishlist, view])
